@@ -7,13 +7,13 @@ export const Route = createFileRoute("/ai-studio")({
       {
         name: "description",
         content:
-          "Explore simulated AI agents, MCP configuration and business development in OrbitNext AI Studio.",
+          "Explore AI agents, MCP configuration and business development in OrbitNext AI Studio.",
       },
       { property: "og:title", content: "AI Studio | OrbitNext ERP" },
       {
         property: "og:description",
         content:
-          "Explore simulated AI agents, MCP configuration and business development in OrbitNext AI Studio.",
+          "Explore AI agents, MCP configuration and business development in OrbitNext AI Studio.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -20,7 +20,7 @@ import { toast } from "sonner";
 export function Brand() {
   return (
     <div className="brand">
-      <img src={logo.url} alt="Orbit Solution" className="size-[34px] shrink-0 object-contain" />
+      <img src="/favicon.png" alt="Orbit Solution" className="size-[34px] shrink-0 object-contain" />
       <span className="sidebar-brand-text">
         OrbitNext <em>ERP</em>
       </span>
@@ -158,7 +158,7 @@ export function DataTable({
       <Dialog open={selected !== null} onOpenChange={() => setSelected(null)}>
         <DialogContent>
           <DialogTitle>{selected?.[0]}</DialogTitle>
-          <DialogDescription>Record details · Demo Environment</DialogDescription>
+          <DialogDescription>Record details</DialogDescription>
           <div className="divide-y divide-border">
             {selected?.map((v, i) => (
               <div key={i} className="flex justify-between gap-4 py-3 text-sm">

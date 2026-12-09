@@ -84,24 +84,10 @@ export function Login() {
           </p>
           <div className="login-preview">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium">Business at a glance</span>
+              <span className="text-xs font-medium">NEW GEN ERPs REFINED</span>
               <BarChart3 className="size-4 text-primary" />
             </div>
-            <div className="mt-6 grid grid-cols-3 gap-5">
-              {[
-                ["Revenue", "LKR 4.2M"],
-                ["Orders", "1,284"],
-                ["Net profit", "LKR 1.24M"],
-              ].map(([l, v]) => (
-                <div key={l}>
-                  <div className="text-[10px] text-muted-foreground">{l}</div>
-                  <div className="mt-2 text-lg font-semibold">{v}</div>
-                  <div className="mt-2 flex gap-1 text-[10px] text-success">
-                    <TrendingUp className="size-3" /> Growing together
-                  </div>
-                </div>
-              ))}
-            </div>
+         
           </div>
         </div>
         <p className="login-brand-footer text-xs text-muted-foreground">
@@ -110,7 +96,7 @@ export function Login() {
       </section>
       <section className="login-form-panel">
         <form className="login-form" onSubmit={submit}>
-          <span className="status mb-7">Demo Environment</span>
+          <span className="status mb-7">Workspace</span>
           <h1>Welcome back.</h1>
           <p className="mt-3 mb-9 text-sm text-muted-foreground">
             Sign in to your OrbitNext workspace.
@@ -169,7 +155,7 @@ export function Login() {
             )}
           </Button>
           <div className="mt-8 flex items-center justify-center gap-2 text-[11px] text-muted-foreground">
-            <ShieldCheck className="size-3.5" /> Frontend prototype · Simulated sign-in
+            <ShieldCheck className="size-3.5" /> Browser-based sign-in
           </div>
           <p className="mt-16 text-center text-xs text-muted-foreground">
             OrbitNext ERP <span className="mx-2">/</span> by Orbit Solution

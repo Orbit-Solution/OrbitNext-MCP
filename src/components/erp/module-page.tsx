@@ -95,14 +95,14 @@ export function ModulePage({ module }: { module: ModuleKey }) {
         </div>
         <DataTable columns={data.columns} rows={filtered} />
         <div className="border-t border-border px-5 py-4 text-[11px] text-muted-foreground">
-          Showing {filtered.length} of {rows.length} records · Demo data
+          Showing {filtered.length} of {rows.length} records
         </div>
       </section>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
           <DialogTitle>{data.action}</DialogTitle>
           <DialogDescription>
-            Save a local demo record. No live systems are changed.
+            Save a record in this browser. No live systems are changed.
           </DialogDescription>
           <form
             onSubmit={(e) => {
@@ -111,7 +111,7 @@ export function ModulePage({ module }: { module: ModuleKey }) {
               setRows(next);
               localStorage.setItem("orbitnext-" + module, JSON.stringify(next));
               setOpen(false);
-              toast.success("Record saved — prototype action");
+              toast.success("Record saved in this browser");
             }}
           >
             <div className="grid gap-4 sm:grid-cols-2">
@@ -134,7 +134,7 @@ export function ModulePage({ module }: { module: ModuleKey }) {
                 </label>
               ))}
             </div>
-            <Button className="mt-5 w-full">Save demo record</Button>
+            <Button className="mt-5 w-full">Save record</Button>
           </form>
         </DialogContent>
       </Dialog>

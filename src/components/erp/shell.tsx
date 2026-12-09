@@ -75,7 +75,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Building2 className="size-4" />
             </span>
             <span className="sidebar-label text-left text-xs">
-              Serendib Trading
+              Orbit Demo Studio
               <span className="mt-0.5 block text-[10px] font-normal text-muted-foreground">
                 Colombo, Sri Lanka
               </span>
@@ -224,7 +224,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
             <span className="hidden items-center gap-1.5 rounded border border-border px-2 py-1 text-[9px] text-muted-foreground sm:flex">
               <span className="size-1.5 rounded-full bg-warning" />
-              Demo Environment
+              Workspace
             </span>
             <Button
               variant="ghost"
@@ -284,7 +284,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <Dialog open={!!dialog} onOpenChange={() => setDialog("")}>
         <DialogContent>
           <DialogTitle>{dialog}</DialogTitle>
-          <DialogDescription>OrbitNext ERP · Demo Environment</DialogDescription>
+          <DialogDescription>OrbitNext ERP · Workspace</DialogDescription>
           {dialog === "Notifications" ? (
             <div className="space-y-5 py-3">
               {[
@@ -299,7 +299,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           ) : dialog === "Company workspace" ? (
             <p className="py-4 leading-7">
-              Serendib Trading (Pvt) Ltd
+              Orbit Demo Studio
               <br />
               Colombo, Sri Lanka
               <br />
@@ -311,7 +311,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <br />
               support@orbitsolution.site
               <br />
-              This workspace is a frontend demonstration. No live services are connected.
+              This workspace runs in your browser. No live services are connected.
             </p>
           )}
         </DialogContent>

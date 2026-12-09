@@ -386,7 +386,7 @@ export function Overview() {
       <Dialog open={!!action} onOpenChange={() => setAction("")}>
         <DialogContent>
           <DialogTitle>{action}</DialogTitle>
-          <DialogDescription>Frontend-only demonstration</DialogDescription>
+          <DialogDescription>This action does not create a record.</DialogDescription>
           {action === "Revenue breakdown" ? (
             categories.map((c) => (
               <p key={c.name} className="flex justify-between py-2">
@@ -398,7 +398,7 @@ export function Overview() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                toast.success(`${action} saved — prototype action`);
+                toast.success(`${action} submitted — no record was created`);
                 setAction("");
                 setCustomer("");
               }}
@@ -418,7 +418,7 @@ export function Overview() {
                 value={customer}
                 onChange={(e) => setCustomer(e.target.value)}
               />
-              <Button className="mt-5 w-full">Save demo record</Button>
+              <Button className="mt-5 w-full">Submit</Button>
             </form>
           )}
         </DialogContent>

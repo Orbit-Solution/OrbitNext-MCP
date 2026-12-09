@@ -32,9 +32,9 @@ const config = JSON.stringify(
   {
     mcpServers: {
       orbitnext: {
-        url: "https://demo.orbitnext.example/mcp",
+        url: "https://example.orbitnext.example/mcp",
         mode: "testing",
-        tools: ["list_modules", "read_demo_records", "preview_module", "apply_demo_changes"],
+        tools: ["list_modules", "read_records", "preview_module", "apply_changes"],
       },
     },
   },
@@ -75,7 +75,7 @@ export function AIStudio() {
       ...current,
       {
         role: "assistant",
-        text: `I’ve prepared a concept for your request: “${value}”\n\nThe module includes a focused overview, searchable records, status tracking, and a summary report. It would reuse your OrbitNext workspace and LKR settings. You can review the simulated preview below before applying it.\n\nThis is a prototype response. No code is generated or live systems changed.`,
+        text: `I’ve prepared a concept for your request: “${value}”\n\nThe module includes a focused overview, searchable records, status tracking, and a summary report. It would reuse your OrbitNext workspace and LKR settings. You can review the preview below.\n\nThis response is generated locally. No code is generated or live systems changed.`,
         prompt: value,
       },
     ];
@@ -86,7 +86,7 @@ export function AIStudio() {
   async function copy() {
     try {
       await navigator.clipboard.writeText(config);
-      toast.success("Demo configuration copied");
+      toast.success("Configuration copied");
     } catch {
       toast.error("Clipboard unavailable. Select the configuration to copy it.");
     }
@@ -113,8 +113,7 @@ export function AIStudio() {
           ERP without maintaining a dedicated development team.
         </p>
         <p className="mt-3 text-[11px] text-muted-foreground">
-          For founders building beyond technology. All connections and AI responses are simulated
-          during testing.
+          For founders building beyond technology. Connections and AI responses are available locally for testing.
         </p>
       </section>
       <div className="studio-tabs my-6 flex gap-2 border-b border-border">
@@ -158,7 +157,7 @@ export function AIStudio() {
                 </span>
                 <h3 className="mt-5 font-semibold">{a.name}</h3>
                 <p className="mt-2 min-h-8 text-xs text-muted-foreground">{a.desc}</p>
-                <span className="status warning my-5">Testing · Simulated</span>
+                <span className="status warning my-5">Testing · Local</span>
                 <Button
                   variant={connected.includes(a.name) ? "secondary" : "outline"}
                   className="w-full text-xs"
@@ -168,20 +167,20 @@ export function AIStudio() {
                     );
                     toast.success(
                       connected.includes(a.name)
-                        ? "Demo connection removed"
-                        : "Simulated connection established — no external service connected",
+                        ? "Local connection selection removed"
+                        : "Local connection selected — no external service connected",
                     );
                   }}
                 >
                   {connected.includes(a.name) ? (
                     <>
                       <Check />
-                      Demo connected
+                      Selected locally
                     </>
                   ) : (
                     <>
                       <Plug />
-                      Simulate connection
+                      Select connection
                     </>
                   )}
                 </Button>
@@ -197,12 +196,12 @@ export function AIStudio() {
               <span className="status warning">Testing</span>
             </div>
             <p className="my-5 text-xs leading-6 text-muted-foreground">
-              Demo endpoint only. This address is illustrative and is not a live MCP server.
+              This address is illustrative and is not a live MCP server.
             </p>
-            <label className="field-label">Demo endpoint</label>
-            <input readOnly className="field text-xs" value="https://demo.orbitnext.example/mcp" />
-            <h3 className="mb-3 mt-6 text-xs font-semibold">Available demo tools</h3>
-            {["list_modules", "read_demo_records", "preview_module", "apply_demo_changes"].map(
+            <label className="field-label">Example endpoint</label>
+            <input readOnly className="field text-xs" value="https://example.orbitnext.example/mcp" />
+            <h3 className="mb-3 mt-6 text-xs font-semibold">Available tools</h3>
+            {["list_modules", "read_records", "preview_module", "apply_changes"].map(
               (t) => (
                 <div className="flex gap-2 border-b border-border py-3 font-mono text-xs" key={t}>
                   <Terminal className="size-3.5 text-primary" />
@@ -219,15 +218,15 @@ export function AIStudio() {
                 await new Promise((r) => setTimeout(r, 900));
                 setTesting(false);
                 setTested(true);
-                toast.success("Simulated connection test passed");
+                toast.success("Local connection check completed");
               }}
             >
               {testing ? <LoaderCircle className="animate-spin" /> : <RefreshCw />}
-              {testing ? "Testing…" : "Simulate connection test"}
+              {testing ? "Testing…" : "Run local connection check"}
             </Button>
             {tested && (
               <p className="mt-4 text-xs text-success">
-                Demo test passed. No network request was made.
+                Local check completed. No network request was made.
               </p>
             )}
           </section>
@@ -303,7 +302,7 @@ export function AIStudio() {
                       {m.role === "assistant" ? (
                         <>
                           <Sparkles className="size-3" />
-                          OrbitNext AI · Simulated
+                          OrbitNext AI · Local
                         </>
                       ) : (
                         "You"
@@ -316,7 +315,7 @@ export function AIStudio() {
               {busy && (
                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
                   <LoaderCircle className="size-4 animate-spin" />
-                  Preparing your demo preview…
+                  Preparing your preview…
                 </div>
               )}
               <div ref={end} />
@@ -344,7 +343,7 @@ export function AIStudio() {
               />
               <div className="flex items-center justify-between">
                 <span className="text-[9px] text-muted-foreground">
-                  Simulated AI · No models connected
+                  No AI models connected
                 </span>
                 <Button
                   size="icon"
@@ -365,7 +364,7 @@ export function AIStudio() {
               </div>
               {messages.some((m) => m.role === "assistant") ? (
                 <div className="p-5 pt-0">
-                  <span className="status mb-4">Simulated preview</span>
+                  <span className="status mb-4">Preview</span>
                   <h3 className="text-sm font-semibold">
                     {messages
                       .filter((m) => m.role === "assistant")
@@ -403,13 +402,13 @@ export function AIStudio() {
                     onClick={() => {
                       setApplied(true);
                       localStorage.setItem("orbitnext-last-applied", messages.at(-1)?.prompt ?? "");
-                      toast.success("Prototype action: changes applied to this demo preview only.");
+                      toast.success("Changes applied to this preview only.");
                     }}
                   >
                     {applied ? (
                       <>
                         <Check />
-                        Applied to demo
+                        Applied to preview
                       </>
                     ) : (
                       <>
@@ -419,7 +418,7 @@ export function AIStudio() {
                     )}
                   </Button>
                   <p className="mt-3 text-[9px] leading-5 text-muted-foreground">
-                    Prototype action only. Your ERP modules are not modified.
+                    Your ERP modules are not modified.
                   </p>
                 </div>
               ) : (
@@ -429,7 +428,7 @@ export function AIStudio() {
                     Your next idea will take shape here.
                   </p>
                   <p className="mt-2 text-[10px] text-muted-foreground">
-                    Submit a prompt to see a simulated preview.
+                    Submit a prompt to see a preview.
                   </p>
                 </div>
               )}

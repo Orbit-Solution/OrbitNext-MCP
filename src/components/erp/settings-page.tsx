@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { PageHeading } from "./shared";
 import { toast } from "sonner";
 const defaults = {
-  company: "Serendib Trading (Pvt) Ltd",
+  company: "Orbit Demo Studio",
   email: "hello@serendibtrading.lk",
   address: "42 Park Street, Colombo 02, Sri Lanka",
   name: "Akila Wijerama",
@@ -43,7 +43,7 @@ export function SettingsPage() {
         e.preventDefault();
         localStorage.setItem("orbitnext-settings", JSON.stringify(settings));
         document.documentElement.dataset["density"] = settings.density;
-        toast.success("Settings saved to this demo workspace");
+        toast.success("Settings saved to this workspace");
       }}
     >
       <PageHeading title="Settings" subtitle="A workspace that works the way you do.">
@@ -69,13 +69,13 @@ export function SettingsPage() {
           {
             title: "User profile",
             icon: User,
-            description: "Your account in this demo workspace.",
+            description: "Your account in this workspace.",
             content: (
               <div className="grid gap-5 sm:grid-cols-2">
                 {field("name", "Full name")}
                 {field("profileEmail", "Email address")}
                 <p className="text-xs text-muted-foreground sm:col-span-2">
-                  Role: Administrator · Demo sign-in credentials remain unchanged.
+                  Role: Administrator · Sign-in credentials remain unchanged.
                 </p>
               </div>
             ),
@@ -130,7 +130,7 @@ export function SettingsPage() {
                     checked={settings.notifications}
                     onChange={(e) => setSettings({ ...settings, notifications: e.target.checked })}
                   />
-                  Demo email notification preference
+                  Email notification preference
                 </label>
               </div>
             ),
@@ -143,7 +143,7 @@ export function SettingsPage() {
               <div>
                 <span className="status warning">MCP – Testing Stage</span>
                 <p className="mt-4 text-xs leading-6 text-muted-foreground">
-                  All AI agent connections, connection tests, and generated previews are simulated.
+                  AI agents and external services are not connected. Previews are generated locally.
                   No external AI services or live MCP server are connected.
                 </p>
               </div>
