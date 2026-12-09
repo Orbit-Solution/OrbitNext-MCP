@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Prototype architecture
+- Keep all business data and AI/MCP behavior browser-local and simulated; this application is a frontend demonstration, not a connected ERP.
+- Share the authenticated demo shell through the root outlet and use a separate leaf route for each module; this keeps navigation and page metadata consistent.
+- Centralize mock records and demo credential validation in browser-safe modules, and manage localStorage only after hydration to avoid SSR mismatches.
