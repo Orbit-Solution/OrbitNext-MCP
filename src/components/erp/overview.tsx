@@ -371,8 +371,8 @@ export function Overview() {
               </Button>
             ))}
           </div>
-          <Link
-            to="/ai-studio"
+          <a
+            href="https://erp.orbitsolution.site/portal"
             className="mx-5 mb-5 flex items-center justify-between rounded-md bg-accent p-3 text-[10px] font-medium text-primary"
           >
             <span className="flex items-center gap-2">
@@ -380,7 +380,7 @@ export function Overview() {
               Build something with AI
             </span>
             <ArrowRight className="size-3.5" />
-          </Link>
+          </a>
         </section>
       </div>
       <Dialog open={!!action} onOpenChange={() => setAction("")}>

@@ -103,23 +103,30 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <p className="sidebar-section mb-3 px-3 text-[9px] font-medium tracking-widest text-muted-foreground">
             BUILD & CUSTOMIZE
           </p>
-          {nav.slice(7).map((n) => (
-            <Link
-              key={n.path}
-              to={n.path}
-              title={n.name}
-              onClick={() => setMobile(false)}
-              className={`nav-item ${path === n.path ? "active" : ""}`}
-            >
-              <n.icon className="size-[18px] shrink-0" />
-              <span className="sidebar-label">{n.name}</span>
-              {n.path === "/ai-studio" && (
-                <span className="sidebar-label ml-auto rounded bg-accent px-1.5 py-0.5 text-[8px] text-primary">
-                  BETA
-                </span>
-              )}
-            </Link>
-          ))}
+          {nav.slice(7).map((n) =>
+            n.path === "/ai-studio" ? (
+              <a
+                key={n.path}
+                href="https://erp.orbitsolution.site/portal"
+                title={n.name}
+                className="nav-item"
+              >
+                <n.icon className="size-[18px] shrink-0" />
+                <span className="sidebar-label">{n.name}</span>
+              </a>
+            ) : (
+              <Link
+                key={n.path}
+                to={n.path}
+                title={n.name}
+                onClick={() => setMobile(false)}
+                className={`nav-item ${path === n.path ? "active" : ""}`}
+              >
+                <n.icon className="size-[18px] shrink-0" />
+                <span className="sidebar-label">{n.name}</span>
+              </Link>
+            ),
+          )}
         </div>
         <div className="mt-auto p-4">
           <div className="sidebar-help mb-4 border-t border-border pt-5">
@@ -133,9 +140,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               Make OrbitNext your own with AI.
             </p>
             <Button variant="link" size="sm" className="mt-1 h-7 px-0 text-[11px]" asChild>
-              <Link to="/ai-studio">
+              <a href="https://erp.orbitsolution.site/portal">
                 Explore AI Studio <ArrowIcon />
-              </Link>
+              </a>
             </Button>
           </div>
           <Button
